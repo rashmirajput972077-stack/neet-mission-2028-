@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET Combined Mock Test</title>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:15px;color:#172554}
+h1,h2{color:#075985}
+.box{background:white;padding:14px;margin:12px 0;border-radius:10px}
+button{background:#075985;color:white;padding:12px 20px;border:0;border-radius:8px;font-size:16px}
+label{display:block;margin:9px 0}
+</style>
+</head>
+<body>
+
+<h1>NEET Mission 2028</h1>
+<h2>Combined Mock Test</h2>
+<p>कुल प्रश्न: 30 | कुल अंक: 120</p>
+<p>Biology: 10 | Chemistry: 10 | Physics: 10</p>
+<p>सही उत्तर: +4 अंक | गलत उत्तर: -1 अंक | खाली: 0 अंक</p>
+
+<div id="test"></div>
+<button onclick="submitTest()">टेस्ट जमा करें</button>
+<h2 id="result"></h2>
+<div id="review"></div>
+
+<script>
+const questions = [
+["Biology","जीवन की मूल संरचनात्मक एवं क्रियात्मक इकाई क्या है?",["ऊतक","कोशिका","अंग","अंग तंत्र"],1],
+["Biology","कोशिका का पावर हाउस किसे कहते हैं?",["राइबोसोम","गॉल्जी काय","माइटोकॉन्ड्रिया","लाइसोसोम"],2],
+["Biology","प्रकाश संश्लेषण मुख्यतः कहाँ होता है?",["माइटोकॉन्ड्रिया","क्लोरोप्लास्ट","केंद्रक","रिक्तिका"],1],
+["Biology","DNA में कौन-सी शर्करा होती है?",["राइबोज","डीऑक्सीराइबोज","ग्लूकोज","फ्रक्टोज"],1],
+["Biology","रक्त में ऑक्सीजन का परिवहन कौन करता है?",["इंसुलिन","हीमोग्लोबिन","प्लाज्मा प्रोटीन","फाइब्रिन"],1],
+["Biology","मानव हृदय में कितने कक्ष होते हैं?",["दो","तीन","चार","पाँच"],2],
+["Biology","पौधों में जल का परिवहन किसके द्वारा होता है?",["फ्लोएम","जाइलम","एपिडर्मिस","कॉर्टेक्स"],1],
+["Biology","कोशिका विभाजन की किस अवस्था में गुणसूत्र मध्य रेखा पर आते हैं?",["प्रोफेज","मेटाफेज","एनाफेज","टेलोफेज"],1],
+["Biology","प्रोटीन की मूल इकाई क्या है?",["न्यूक्लियोटाइड","अमीनो अम्ल","फैटी एसिड","ग्लूकोज"],1],
+["Biology","गुर्दे की संरचनात्मक एवं क्रियात्मक इकाई क्या है?",["न्यूरॉन","नेफ्रॉन","एल्वियोली","विल्ली"],1],
+
+["Chemistry","एक मोल में कणों की संख्या कितनी होती है?",["6.022×10²³","3.011×10²³","6.022×10²²","1×10²³"],0],
+["Chemistry","परमाणु क्रमांक किसके बराबर होता है?",["न्यूट्रॉन","प्रोटॉन","प्रोटॉन + न्यूट्रॉन","इलेक्ट्रॉन + न्यूट्रॉन"],1],
+["Chemistry","इलेक्ट्रॉन पर कौन-सा आवेश होता है?",["धनात्मक","ऋणात्मक","उदासीन","दोनों"],1],
+["Chemistry","NaCl में कौन-सा बंध पाया जाता है?",["सहसंयोजक","आयनिक","धात्विक","हाइड्रोजन"],1],
+["Chemistry","आवर्त सारणी के एक समूह में तत्वों के किस गुण में समानता होती है?",["न्यूट्रॉन संख्या","संयोजक इलेक्ट्रॉन","परमाणु द्रव्यमान","नाभिकीय आवेश"],1],
+["Chemistry","pH = 7 वाला विलयन सामान्य ताप पर कैसा होता है?",["अम्लीय","क्षारीय","उदासीन","अत्यधिक अम्लीय"],2],
+["Chemistry","ऑक्सीकरण में क्या होता है?",["इलेक्ट्रॉन ग्रहण","इलेक्ट्रॉन त्याग","प्रोटॉन ग्रहण","न्यूट्रॉन त्याग"],1],
+["Chemistry","आदर्श गैस समीकरण कौन-सा है?",["PV=nRT","P=F/A","V=IR","E=mc²"],0],
+["Chemistry","sp³ संकरण में कितने संकर कक्षक बनते हैं?",["दो","तीन","चार","पाँच"],2],
+["Chemistry","मोलरता का मात्रक क्या है?",["mol/L","g/L","kg","mol/kg"],0],
+
+["Physics","बल का SI मात्रक क्या है?",["जूल","न्यूटन","वाट","पास्कल"],1],
+["Physics","वेग का SI मात्रक क्या है?",["m/s","m/s²","kg m/s","m²/s"],0],
+["Physics","न्यूटन का दूसरा नियम किससे संबंधित है?",["संवेग परिवर्तन की दर","ऊर्जा संरक्षण","गुरुत्वाकर्षण","तापमान"],0],
+["Physics","कार्य का SI मात्रक क्या है?",["न्यूटन","जूल","वाट","हर्ट्ज"],1],
+["Physics","पृथ्वी पर g का लगभग मान क्या है?",["4.9 m/s²","9.8 m/s²","98 m/s²","1.6 m/s²"],1],
+["Physics","दाब का SI मात्रक क्या है?",["जूल","पास्कल","वाट","कूलॉम"],1],
+["Physics","ऊष्मागतिकी के प्रथम नियम का सूत्र है?",["Q=ΔU+W","F=ma","V=IR","P=F/A"],0],
+["Physics","आवृत्ति का SI मात्रक क्या है?",["मीटर","सेकंड","हर्ट्ज","न्यूटन"],2],
+["Physics","सरल आवर्त गति में त्वरण का सूत्र है?",["a=ω²x","a=-ω²x","a=ωx","a=x/ω"],1],
+["Physics","तरंग की चाल का सूत्र क्या है?",["v=fλ","v=f/λ","v=λ/f","v=f+λ"],0]
+];
+
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="box">
+<p><b>${i+1}. (${q[0]}) ${q[1]}</b></p>`;
+q[2].forEach((op,j)=>{
+html+=`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${op}</label>`;
+});
+html+="</div>";
+});
+document.getElementById("test").innerHTML=html;
+
+function submitTest(){
+let score=0,correct=0,wrong=0,blank=0,review="";
+questions.forEach((q,i)=>{
+let ans=document.querySelector('input[name="q'+i+'"]:checked');
+if(!ans){
+blank++;
+}else if(Number(ans.value)===q[3]){
+score+=4;
+correct++;
+}else{
+score-=1;
+wrong++;
+}
+review+=`<p>${i+1}. सही उत्तर: ${String.fromCharCode(65+q[3])}. ${q[2][q[3]]}</p>`;
+});
+document.getElementById("result").innerHTML=
+"आपका स्कोर: "+score+"/120<br>सही: "+correct+" | गलत: "+wrong+" | खाली: "+blank;
+document.getElementById("review").innerHTML="<h2>उत्तर कुंजी</h2>"+review;
+window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
+<script>
+let timeLeft = 60 * 60;
+
+let timerInterval = setInterval(function() {
+  let minutes = Math.floor(timeLeft / 60);
+  let seconds = timeLeft % 60;
+
+  document.getElementById("timer").innerHTML =
+    "⏳ समय: " +
+    minutes + ":" + String(seconds).padStart(2, "0");
+
+  if (timeLeft <= 0) {
+    clearInterval(timerInterval);
+    alert("समय समाप्त! टेस्ट Submit हो रहा है।");
+
+    if (typeof submitTest === "function") {
+        submitTest();
+    }
+  }
+
+  timeLeft--;
+}, 1000);
+</script>
+<body>
+  <div id="timer" style="font-size:22px;color:red;font-weight:bold;text-align:center;">
+⏳ समय: 60:00
+  </div>
